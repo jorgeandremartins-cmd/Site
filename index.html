@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="lock">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -11,9 +11,10 @@
 <style>
 :root{--bg:#150f1f;--ink:#f4e9dc;--rose:#f0a3ae;--gold:#e9c98f;--mist:#b9a9c9;--serif:"Newsreader",Georgia,serif;--hand:"Caveat","Segoe Script",cursive}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overscroll-behavior:none}
+html.lock,html.lock body{overflow:hidden;height:100%}
 body{background:var(--bg);color:var(--ink);font:300 1.2rem/1.7 var(--serif);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#sky{position:fixed;top:0;left:0;z-index:0;pointer-events:none;transform:translateZ(0)}
 main{position:relative;z-index:1}
 section{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:12svh 1.5rem;text-align:center}
 .glow{background:radial-gradient(60% 40% at 50% 45%,rgba(240,163,174,.17),transparent 70%)}
@@ -103,7 +104,7 @@ const C={
  nome:"Bia",
  eu:"Jorge André",
  inicio:"2026-08-10T00:00:00",
- video:"COLE_AQUI_O_LINK_DO_VIDEO",
+ video:"https://youtube.com/shorts/hnAZfFhJy7w",
  fotos:[
   {src:"fotos/IMG_8963.jpeg",txt:"O dia em que eu finalmente te encontrei"},
   {src:"fotos/IMG_8964.jpeg",txt:"Parceira pra qualquer lugar"},
@@ -113,17 +114,21 @@ const C={
  ],
  /* começo com * = linha destacada */
  carta:[
-  "Sabe, às vezes eu queria muito que você pudesse se enxergar pelos meus olhos, nem que fosse por alguns minutos. Queria que você conseguisse olhar pra si mesma e enxergar tudo aquilo que eu vejo em você, porque tenho a impressão de que, depois de tantas coisas que viveu, você acabou se acostumando a enxergar muito mais suas próprias defesas do que a pessoa linda que existe por trás delas.",
-  "E sabe o que mais mexe comigo? Pensar que, em algum momento da sua vida, você foi apenas uma garotinha que queria ser amada, que queria confiar em alguém sem precisar ter medo, que queria poder se entregar sem ficar imaginando quando aquilo tudo iria acabar. Uma garotinha que provavelmente só queria receber o mesmo carinho que oferecia, mas que acabou aprendendo da pior maneira que nem todo mundo sabe cuidar daquilo que recebe.",
-  "E eu queria muito que você soubesse que não precisava ter se tornado essa mulher tão desconfiada pra merecer respeito. Não precisava aprender a esconder o que sente, a não demonstrar tanto, a fingir que não se importa ou a guardar tudo pra si só porque algumas pessoas não souberam valorizar seu coração. Você não tinha que ter passado por tudo isso pra aprender que merece ser amada.",
-  "Eu sei que não sou capaz de mudar o que aconteceu antes de mim, e talvez essa seja uma das coisas que mais gostaria de poder fazer. Queria poder voltar em cada momento em que você se sentiu insuficiente, em cada noite em que precisou chorar sozinha, em cada situação em que alguém fez você questionar seu próprio valor, e te lembrar que o problema nunca foi você. Que você nunca precisou ser diferente, menos sentimental, menos carinhosa ou menos você pra que alguém soubesse te amar.",
-  "E eu não quero que você precise me provar que é forte o tempo inteiro. Não quero que esconda quando estiver triste, que disfarce quando alguma coisa te machucar ou que sinta vergonha de demonstrar que precisa de carinho. Eu quero conhecer até os seus dias difíceis, quero estar presente quando seu sorriso não estiver tão fácil, quero que você tenha a liberdade de simplesmente ser você, sem precisar pensar se isso vai fazer alguém ir embora.",
-  "Talvez eu nunca consiga entender completamente tudo que se passou dentro de você, mas quero aprender, quero conhecer cada pedacinho da sua história e, principalmente, quero que você perceba que não precisa continuar vivendo como se estivesse esperando alguém te machucar novamente.",
-  "Porque, sinceramente, eu não quero amar apenas essa mulher que aprendeu a ser forte, que sabe se defender e que tenta não demonstrar quando alguma coisa dói. Eu também quero conhecer aquela garotinha que ainda existe aí dentro, que merece receber carinho sem precisar implorar, que merece ser prioridade sem precisar disputar espaço e que merece ouvir todos os dias o quanto é especial, sem precisar fazer absolutamente nada pra merecer isso.",
-  "E se existe algo que eu espero conseguir construir com você, é uma história em que, pela primeira vez em muito tempo, você não precise ter medo de gostar demais, de demonstrar demais ou de sentir demais. Quero que você descubra que pode amar sem viver esperando o momento em que tudo vai desmoronar.",
-  "Eu sei que palavras são fáceis, e que provavelmente você já ouviu muitas coisas bonitas de pessoas que depois fizeram exatamente o contrário. Por isso, não quero que você acredite em mim apenas pelo que estou escrevendo agora. Quero que o tempo, minhas atitudes e a maneira como eu cuido de você te mostrem que tudo isso é de verdade.",
-  "E, se um dia aquela garotinha que precisou se esconder conseguir sorrir sem medo novamente, espero que você se lembre de que ela nunca deixou de merecer esse sorriso. Ela só precisava encontrar motivos pra acreditar que ainda existiam coisas bonitas esperando por ela.",
-  "*Eu queria muito ser um desses motivos. ❤️"
+  "Sabe, às vezes eu queria muito que você pudesse se enxergar pelos meus olhos, nem que fosse por alguns minutos. Queria que você pudesse olhar pra si mesma e enxergar tudo aquilo que eu vejo em você, porque tenho a impressão de que, depois de tantas coisas que viveu, você acabou se acostumando a enxergar muito mais suas próprias defesas do que a pessoa incrível que existe por trás delas. E, de verdade, eu queria que você soubesse o quanto existe de bonito em você, inclusive nas partes que talvez você mesma tenha aprendido a esconder.",
+  "E sabe o que mais mexe comigo? Pensar que, antes de se tornar essa mulher que aprendeu a ser tão forte, existiu uma garotinha que só queria ser amada. Uma garotinha que queria poder confiar em alguém sem precisar ter medo, que queria demonstrar carinho sem ficar pensando se estava demonstrando demais, que queria se entregar a alguém sem precisar imaginar quando seria machucada novamente. Alguém que provavelmente só queria receber o mesmo cuidado que oferecia, que queria ter a certeza de que era importante pra alguém e que não precisaria disputar por um lugar no coração de quem dizia amá-la.",
+  "E me dói pensar que essa garotinha precisou aprender tantas coisas da maneira mais difícil. Que talvez tenha precisado engolir o choro em momentos nos quais tudo que queria era um abraço, esconder o quanto algumas coisas machucavam e aprender a não criar tantas expectativas pra não se decepcionar novamente. Me dói pensar que, em algum momento, você pode ter começado a acreditar que demonstrar demais era um erro, que sentir demais era um problema ou que precisava diminuir alguma parte de si mesma pra conseguir ser amada por alguém.",
+  "Mas eu queria muito que você entendesse que nunca precisou fazer isso. Nunca precisou ser menos sentimental, menos carinhosa, menos intensa ou esconder aquilo que sente pra merecer o amor de alguém. Você nunca precisou se tornar uma pessoa mais fria pra evitar que machucassem seu coração. E, principalmente, nunca deveria ter precisado passar por tantas coisas pra entender que merece ser tratada com amor, respeito e cuidado.",
+  "Eu sei que não posso voltar no tempo e mudar tudo aquilo que aconteceu antes de mim. Não posso apagar as lembranças ruins, desfazer as decepções ou fazer com que você nunca tenha precisado passar por determinadas situações. E, por mais que eu desejasse muito que algumas dessas coisas nunca tivessem acontecido, sei que elas fazem parte da sua história e que talvez tenham deixado marcas que nem sempre são fáceis de explicar. Mas existe uma coisa que eu quero muito que você saiba: você não precisa carregar todas essas defesas comigo. Não precisa estar sempre preparada pra se decepcionar, não precisa esconder quando alguma coisa te machucar e muito menos sentir que precisa enfrentar tudo sozinha.",
+  "Eu não quero que você precise ser forte o tempo inteiro. Quero conhecer seus dias bons, mas também quero estar presente naqueles em que nada parece dar certo. Quero ouvir suas preocupações, acolher suas inseguranças, conhecer seus medos e estar ao seu lado quando você simplesmente não souber o que fazer. Quero que você possa chorar sem sentir vergonha, pedir carinho sem achar que está incomodando e demonstrar tudo aquilo que sente sem precisar medir cada palavra. Não quero que você sinta que precisa me entregar apenas sua melhor versão pra continuar sendo amada por mim.",
+  "E, meu amor, eu quero amar você em voz alta. Quero que você saiba o quanto é linda, o quanto é importante e o quanto sou apaixonado por cada detalhe seu. Quero elogiar seu sorriso, admirar suas conquistas, demonstrar meu carinho na frente de qualquer pessoa e nunca fazer você sentir que precisa implorar por demonstrações de amor. Quero ter orgulho de dizer que amo você, de segurar sua mão, de te abraçar e de deixar claro, quantas vezes forem necessárias, que é ao seu lado que eu quero estar. Não quero um amor que você precise descobrir nas entrelinhas, interpretar em pequenas atitudes ou ficar procurando em momentos específicos. Quero que você consiga sentir esse amor até nos dias mais comuns, naquelas pequenas coisas que talvez nem pareçam importantes, mas que, pra mim, são formas de escolher você todos os dias.",
+  "E não pense que digo tudo isso porque enxergo você como alguém que precisa ser consertada ou porque espero que você se torne uma pessoa diferente. Muito pelo contrário. Eu amo a mulher que você é, amo sua personalidade, seu jeito, suas manias, suas qualidades e até aquelas pequenas coisas que talvez você nem goste tanto em si mesma. Não quero apagar nada da sua história, nem exigir que você deixe de ser quem se tornou. Só queria que você pudesse se permitir viver coisas bonitas sem sentir que precisa estar constantemente se protegendo delas.",
+  "Porque eu também quero conhecer aquela garotinha que ainda existe aí dentro. Quero conhecer a parte de você que talvez tenha ficado escondida depois de tantas decepções, aquela que gosta de receber carinho, que se encanta com pequenas coisas, que quer ser mimada, que gosta de demonstrar amor e que, no fundo, também quer poder se sentir cuidada. E quero que você saiba que não existe nada de errado em deixar essa parte aparecer. Você não precisa ter vergonha da sua sensibilidade, não precisa se desculpar por sentir muito e não precisa esconder o quanto gosta de alguém. Eu não quero que você tenha medo de ser intensa comigo, porque não existe nada que eu deseje mais do que poder receber todo esse amor que existe dentro de você e ter a oportunidade de retribuir cada pedacinho dele.",
+  "Talvez eu nunca consiga compreender completamente tudo que se passou dentro de você, e sei que não basta escrever um texto bonito pra fazer desaparecer sentimentos que foram construídos ao longo de tanto tempo. Não espero que você simplesmente deixe de ter medo porque eu disse que não quero te machucar. Sei que confiança se constrói, que segurança se demonstra e que amor precisa ser vivido, não apenas prometido. E é justamente por isso que quero que minhas atitudes acompanhem cada uma dessas palavras. Quero que, com o passar do tempo, você perceba que não precisa ficar procurando sinais de que vou deixar de te amar, porque meu desejo é continuar aqui, construindo nossa história e encontrando novas formas de demonstrar o quanto você significa pra mim.",
+  "E, se existe algo que eu gostaria muito que você levasse consigo, é que aquela garotinha nunca deixou de merecer ser amada. Ela não precisava ter sido mais bonita, mais interessante, menos sentimental ou diferente em qualquer aspecto pra que alguém soubesse cuidar dela. Ela já era suficiente naquela época, assim como você é suficiente hoje. Ela merecia carinho, merecia respeito, merecia alguém que tivesse cuidado com seus sentimentos e que não fizesse do amor um lugar de sofrimento. E eu queria muito que, daqui pra frente, você pudesse olhar pra sua própria história e perceber que ainda existem tantas coisas bonitas esperando pra serem vividas.",
+  "Eu não sei se algum dia vou conseguir fazer você enxergar exatamente aquilo que vejo quando olho pra você, mas espero nunca deixar de tentar. Espero poder te lembrar da mulher maravilhosa que tenho ao meu lado, te fazer sorrir quando você duvidar de si mesma e te dar motivos pra nunca precisar esconder a pessoa incrível que é. Quero que você se sinta amada não só quando estiver tudo bem, não só quando estiver sorrindo ou quando conseguir demonstrar o melhor de si, mas também quando estiver vulnerável, quando estiver insegura e quando nem você mesma conseguir enxergar tantas das coisas lindas que existem aí dentro.",
+  "Eu amo você, meu amor. E não quero que você tenha que diminuir esse sentimento pra caber em nenhuma expectativa, assim como nunca quero que sinta que precisa diminuir quem é pra caber no meu amor. Quero que você seja livre pra sentir, pra demonstrar, pra ser cuidada e, principalmente, pra ser feliz. Porque, se existe algo que eu quero muito nessa vida, é que você nunca mais precise esconder a beleza do seu coração por medo de alguém não saber cuidar dele.",
+  "Eu quero amar você em voz alta, em todos os dias, em todos os momentos e em todas as versões suas. E quero que, mesmo quando o mundo parecer difícil demais, você nunca precise duvidar de que existe alguém que olha pra você e pensa em como teve sorte de encontrar uma mulher tão incrível.",
+  "*Eu espero ser, todos os dias, uma das razões pelas quais você nunca mais precise esconder seu sorriso. ❤️"
  ],
  fim:[
   "Eu escrevi tudo que eu consegui.",
@@ -147,14 +152,15 @@ q("vid").href=C.video;
 const cv=q("sky"),x=cv.getContext("2d"),rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 let W,H,S=[],P=[];
 const mk=r=>({x:Math.random()*W,y:r?Math.random()*H:H+20,s:Math.random()*10+8,v:Math.random()*.35+.15,a:Math.random()*.25+.08,w:Math.random()*6});
-function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;S=Array.from({length:90},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+.3,p:Math.random()*6}));P=Array.from({length:14},()=>mk(true))}
+let lw=0;
+function rs(){W=cv.width=innerWidth;H=cv.height=Math.max(innerHeight,screen.height);cv.style.width=W+"px";cv.style.height=H+"px";lw=innerWidth;S=Array.from({length:90},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+.3,p:Math.random()*6}));P=Array.from({length:14},()=>mk(true))}
 function draw(t){x.clearRect(0,0,W,H);
  x.fillStyle="#f4e9dc";
  S.forEach(s=>{x.globalAlpha=.35+.45*Math.sin(t/1200+s.p);x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill()});
  x.fillStyle="#f0a3ae";
  P.forEach((p,i)=>{p.y-=p.v;p.x+=Math.sin(t/1500+p.w)*.25;if(p.y<-20)P[i]=mk();x.globalAlpha=p.a;x.font=p.s+"px serif";x.fillText("♥",p.x,p.y)});
  if(!rm)requestAnimationFrame(draw)}
-rs();addEventListener("resize",rs);draw(0);
+rs();addEventListener("resize",()=>{if(innerWidth!=lw){rs();rm&&draw(0)}});draw(0);
 
 /* textos: cada trecho acende quando passa pelo meio da tela */
 const io=new IntersectionObserver(e=>e.forEach(i=>{if(i.isIntersecting)i.target.classList.add("on")}),{rootMargin:"-40% 0px -40% 0px"});
@@ -179,7 +185,9 @@ function tick(){const s=Math.floor(Math.max(0,Date.now()-t0)/1e3);
  q("cm").textContent=pad(Math.floor(s/60)%60);q("cs").textContent=pad(s%60)}
 tick();setInterval(tick,1000);
 
-q("go").onclick=()=>q("carta").scrollIntoView({behavior:"smooth"});
+history.scrollRestoration="manual";scrollTo(0,0);
+addEventListener("touchmove",e=>{if(document.documentElement.classList.contains("lock"))e.preventDefault()},{passive:false});
+q("go").onclick=()=>{document.documentElement.classList.remove("lock");requestAnimationFrame(()=>q("carta").scrollIntoView({behavior:"smooth"}))};
 
 /* corações ao tocar no botão do vídeo */
 q("vid").addEventListener("click",e=>{
