@@ -33,6 +33,11 @@ button,.vid{font:italic 400 1.15rem var(--serif);cursor:pointer;text-decoration:
 .lines.l .ln{text-align:left;font-size:1.15rem;line-height:1.8;margin-bottom:2.2rem}
 .ln.big{font-style:italic;font-size:1.75rem;line-height:1.35;color:var(--gold);margin:3rem 0;text-align:center}
 .lines.l .ln.big{font-size:1.75rem;line-height:1.35}
+[hidden]{display:none!important}
+.nxw{text-align:center;margin-top:3.5rem}
+.nx{background:none;color:var(--ink);border:1px solid var(--rose);border-radius:99px;padding:.9rem 1.8rem;font-size:1.1rem;line-height:1.35;box-shadow:0 0 24px rgba(240,163,174,.25)}
+.nx:hover,.nx:focus-visible{background:rgba(240,163,174,.15)}
+#carta{padding-bottom:35svh}
 .lab{text-align:center;margin-bottom:3rem}
 #gal{display:flex;flex-direction:column;align-items:center;gap:2.6rem;margin-top:2rem}
 .pol{width:min(82vw,340px);background:#f6eee4;padding:12px 12px 14px;border-radius:3px;transform:rotate(var(--r));box-shadow:0 20px 50px rgba(0,0,0,.5)}
@@ -72,8 +77,10 @@ button,.vid{font:italic 400 1.15rem var(--serif);cursor:pointer;text-decoration:
 
 <section class="txt" id="carta">
   <div class="lines l" id="l2"></div>
+  <div class="nxw"><button class="nx" data-to="mom">Agora, nossos momentos registrados ↓</button></div>
 </section>
 
+<div id="mom" hidden>
 <section id="fotos">
   <h2>A gente, em fotos.</h2>
   <div id="gal"></div>
@@ -88,14 +95,18 @@ button,.vid{font:italic 400 1.15rem var(--serif);cursor:pointer;text-decoration:
     <div><b id="cm">00</b><span>minutos</span></div>
     <div><b id="cs">00</b><span>segundos</span></div>
   </div>
+  <div class="nxw"><button class="nx" data-to="fin">Por fim, o vídeo que eu gravei pra você ↓</button></div>
 </section>
+</div>
 
+<div id="fin" hidden>
 <section class="glow" id="final">
   <div class="lines c" id="l3"></div>
   <a class="vid" id="vid" href="#" target="_blank" rel="noopener">▶ Assistir ao meu vídeo</a>
   <p class="hand">(coloque o fone e o som no máximo)</p>
   <p class="sig">Com todo o meu amor,<br><span class="hand" id="eu"></span></p>
 </section>
+</div>
 
 </main>
 <script>
@@ -171,7 +182,7 @@ lines("l2",C.carta);lines("l3",C.fim,1);
 const lb=q("lb");lb.onclick=()=>lb.classList.remove("on");
 C.fotos.forEach((f,i)=>{
  const fg=document.createElement("figure");fg.className="pol";fg.style.setProperty("--r",(i%2?2.5:-3)+"deg");
- const im=new Image();im.src=f.src;im.alt=f.txt;im.loading="lazy";
+ const im=new Image();im.src=f.src;im.alt=f.txt;
  im.onerror=()=>{const d=document.createElement("div");d.className="ph";d.textContent="sua foto aqui";im.replaceWith(d)};
  im.onclick=()=>{lb.firstChild.src=f.src;lb.classList.add("on")};
  const c=document.createElement("figcaption");c.textContent=f.txt;
@@ -187,6 +198,7 @@ tick();setInterval(tick,1000);
 
 history.scrollRestoration="manual";scrollTo(0,0);
 addEventListener("touchmove",e=>{if(document.documentElement.classList.contains("lock"))e.preventDefault()},{passive:false});
+document.querySelectorAll(".nx").forEach(b=>b.onclick=()=>{const t=q(b.dataset.to);t.hidden=false;b.style.display="none";requestAnimationFrame(()=>t.scrollIntoView({behavior:"smooth"}))});
 q("go").onclick=()=>{document.documentElement.classList.remove("lock");requestAnimationFrame(()=>q("carta").scrollIntoView({behavior:"smooth"}))};
 
 /* corações ao tocar no botão do vídeo */
